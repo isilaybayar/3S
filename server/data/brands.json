@@ -1,0 +1,14 @@
+[
+  { "id": 1, "name": "Ivoclar Vivadent", "logo": "/images/brands/ivoclar-vivadent.png" },
+  { "id": 2, "name": "Renfert GmbH", "logo": "/images/brands/renfert.png" },
+  { "id": 3, "name": "Acurata", "logo": "/images/brands/acurata.png" },
+  { "id": 4, "name": "S&S Scheftner GmbH", "logo": "/images/brands/scheftner.png" },
+  { "id": 5, "name": "Eisenbacher", "logo": "/images/brands/eisenbacher.png" },
+  { "id": 6, "name": "Besmile Medical Technology", "logo": "/images/brands/besmile.png" },
+  { "id": 7, "name": "Zubler USA", "logo": "/images/brands/zubler.png" },
+  { "id": 8, "name": "HBD Hanbang 3D Tech Co.", "logo": "/images/brands/hbd.png" },
+  { "id": 9, "name": "Klasse 4 Dental", "logo": "/images/brands/klasse4.png" },
+  { "id": 10, "name": "Kavo Dental Excellence", "logo": "/images/brands/kavo.png" },
+  { "id": 11, "name": "HPdent GmbH", "logo": "/images/brands/hpdent.png" },
+  { "id": 12, "name": "Dreve ProDiMed GmbH", "logo": "/images/brands/dreve.png" }
+]

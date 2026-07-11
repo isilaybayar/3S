@@ -1,0 +1,9 @@
+[
+  { "slug": "firinlar", "name": "Fırınlar", "group": "laboratuvar" },
+  { "slug": "lab-cihazlari", "name": "Lab. Cihazları", "group": "laboratuvar" },
+  { "slug": "lab-frezleri", "name": "Lab. Frezleri", "group": "laboratuvar" },
+  { "slug": "lab-sarf-malzemeleri", "name": "Lab. Sarf Malzemeleri", "group": "laboratuvar" },
+  { "slug": "cad-cam-kaziyicilar", "name": "CAD/CAM Kazıyıcılar", "group": "laboratuvar" },
+  { "slug": "klinik-cihazlar", "name": "Klinik Cihazlar", "group": "klinik" },
+  { "slug": "klinik-sarf-malzemeleri", "name": "Klinik Sarf Malzemeleri", "group": "klinik" }
+]

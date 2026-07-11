@@ -1,0 +1,34 @@
+[
+  {
+    "id": 1,
+    "title": "Diş Hekimliğinde Hassasiyetin Anahtarı: Acurata",
+    "slug": "dis-hekimliginde-hassasiyetin-anahtari-acurata",
+    "excerpt": "Alman mühendisliğinin hassasiyetiyle üretilen Acurata frezleri, diş laboratuvarlarında ve kliniklerde üstün performans sunuyor. Doğru frez seçimiyle hem işçilik kalitenizi hem de verimliliğinizi artırın.",
+    "date": "2026-05-12",
+    "image": "/images/blog/acurata.jpg"
+  },
+  {
+    "id": 2,
+    "title": "MİYO Diş Estetiğinde Detayların Gücü",
+    "slug": "miyo-dis-estetiginde-detaylarin-gucu",
+    "excerpt": "MİYO renklendirme sistemi ile monolitik restorasyonlarda doğal diş görünümüne ulaşmak artık çok daha kolay. Minimal katmanlama, maksimum estetik.",
+    "date": "2026-04-03",
+    "image": "/images/blog/miyo.jpg"
+  },
+  {
+    "id": 3,
+    "title": "Hangi Ürün Sizin İçin Doğru?",
+    "slug": "hangi-urun-sizin-icin-dogru",
+    "excerpt": "25.000'den fazla ürün arasından laboratuvarınıza veya kliniğinize en uygun çözümü nasıl seçersiniz? Uzman ekibimizin hazırladığı seçim rehberi ile ihtiyacınıza en uygun ürünü bulun.",
+    "date": "2026-02-18",
+    "image": "/images/blog/urun-rehberi.jpg"
+  },
+  {
+    "id": 4,
+    "title": "Hangi Redon Cihazı Size Uygun?",
+    "slug": "hangi-redon-cihazi-size-uygun",
+    "excerpt": "Redon cihaz ailesinin farklı modellerini karşılaştırdık. Laboratuvarınızın kapasitesine ve iş akışınıza göre hangi Redon modelinin size uygun olduğunu keşfedin.",
+    "date": "2026-01-07",
+    "image": "/images/blog/redon.jpg"
+  }
+]
