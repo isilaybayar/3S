@@ -26,6 +26,7 @@ export default function SmartImage({ src, alt, className = '', ratio, eager = fa
       alt={alt}
       className={className}
       loading={eager ? 'eager' : 'lazy'}
+      referrerPolicy="no-referrer"
       onError={() => setFailed(true)}
       style={ratio ? { aspectRatio: ratio, objectFit: 'contain' } : undefined}
     />

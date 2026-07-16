@@ -1,4 +1,8 @@
 node_modules/
 dist/
 server/data/submissions/*.json
+.env
+.env.*
+*.local
 .DS_Store
+client/vite.config.js.timestamp-*.mjs

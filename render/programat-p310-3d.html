@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Programat P310/G2 — 3B Model</title>
+<style>html,body{margin:0;height:100%;background:#0f2226;font-family:system-ui,sans-serif}</style>
+</head>
+<body>
+<div id="stage3d" style="position:relative;width:100%;height:100vh;background:radial-gradient(ellipse at 50% 30%,#1d3a40 0%,#15292E 55%,#0c1b1f 100%);overflow:hidden;cursor:grab">
+  <div style="position:absolute;top:18px;left:20px;color:#fff;z-index:2">
+    <div style="font-size:12px;letter-spacing:1.5px;color:#5ec9c9;font-weight:600">IVOCLAR VIVADENT</div>
+    <div style="font-size:20px;font-weight:700">Programat P310/G2</div>
+    <div style="font-size:12px;opacity:.65">200-240V / 50-60Hz · Seramik Fırını · 3B model (stilize)</div>
+  </div>
+  <button id="lidBtn" style="position:absolute;bottom:18px;left:20px;z-index:2;background:rgba(28,133,133,.25);border:1px solid #1C8585;color:#fff;padding:8px 16px;border-radius:8px;font-size:13px;cursor:pointer;backdrop-filter:blur(4px)">Fırını Aç</button>
+  <div style="position:absolute;bottom:20px;right:20px;z-index:2;color:rgba(255,255,255,.45);font-size:12px">sürükleyerek döndür</div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+const box=document.getElementById('stage3d');
+const W=()=>box.clientWidth,H=()=>box.clientHeight;
+const scene=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(34,W()/H(),0.1,100);
+cam.position.set(3.6,2.1,5.4);cam.lookAt(0,1.0,0);
+const ren=new THREE.WebGLRenderer({antialias:true,alpha:true});
+ren.setSize(W(),H());ren.setPixelRatio(Math.min(2,window.devicePixelRatio));
+ren.shadowMap.enabled=true;ren.shadowMap.type=THREE.PCFSoftShadowMap;
+ren.toneMapping=THREE.ACESFilmicToneMapping;ren.toneMappingExposure=1.1;
+ren.outputEncoding=THREE.sRGBEncoding;
+box.appendChild(ren.domElement);
+
+/* ---- stüdyo environment (yansımalar için) ---- */
+const envScene=new THREE.Scene();
+envScene.background=new THREE.Color(0x223036);
+const mkPanel=(w,h,x,y,z,ry,c,i)=>{const p=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:c}));p.position.set(x,y,z);p.rotation.y=ry;p.material.color.multiplyScalar(i);envScene.add(p);};
+mkPanel(6,3,0,3,-6,0,0xffffff,2.5);        // arka softbox
+mkPanel(4,6,-6,2,0,Math.PI/2,0xffffff,1.6); // sol
+mkPanel(4,6,6,2,0,-Math.PI/2,0xbfe8e8,1.2); // sağ (hafif teal)
+mkPanel(8,8,0,7,0,0,0xffffff,1.0);          // tavan
+const envFloor=new THREE.Mesh(new THREE.PlaneGeometry(20,20),new THREE.MeshBasicMaterial({color:0x0c1518}));
+envFloor.rotation.x=-Math.PI/2;envScene.add(envFloor);
+const cubeRT=new THREE.WebGLCubeRenderTarget(256,{generateMipmaps:true,minFilter:THREE.LinearMipmapLinearFilter});
+const cubeCam=new THREE.CubeCamera(0.1,50,cubeRT);
+cubeCam.position.set(0,2,0);cubeCam.update(ren,envScene);
+const ENV=cubeRT.texture;
+
+/* ---- ışıklar ---- */
+scene.add(new THREE.HemisphereLight(0xdfefef,0x1a2a2e,0.5));
+const key=new THREE.DirectionalLight(0xffffff,1.15);
+key.position.set(3.5,6,4.5);key.castShadow=true;
+key.shadow.mapSize.set(2048,2048);key.shadow.radius=6;
+key.shadow.camera.left=-3;key.shadow.camera.right=3;key.shadow.camera.top=4;key.shadow.camera.bottom=-1;
+scene.add(key);
+const fill=new THREE.DirectionalLight(0xcfe8e8,0.35);fill.position.set(-4,3,2);scene.add(fill);
+const rim=new THREE.PointLight(0x1C8585,0.7,20);rim.position.set(-4,2.5,-4);scene.add(rim);
+
+/* ---- malzemeler ---- */
+const pearl=new THREE.MeshPhysicalMaterial({color:0xf5f6f6,roughness:0.34,metalness:0.02,clearcoat:0.65,clearcoatRoughness:0.22,envMap:ENV,envMapIntensity:0.85});
+const pearl2=new THREE.MeshPhysicalMaterial({color:0xeceeee,roughness:0.4,metalness:0.02,clearcoat:0.5,clearcoatRoughness:0.3,envMap:ENV,envMapIntensity:0.7});
+const dgray=new THREE.MeshStandardMaterial({color:0x2e3438,roughness:0.5,metalness:0.35,envMap:ENV,envMapIntensity:0.5});
+const chrome=new THREE.MeshStandardMaterial({color:0xd8dee0,roughness:0.14,metalness:1.0,envMap:ENV,envMapIntensity:1.2});
+const fire=new THREE.MeshStandardMaterial({color:0xe9e3d6,roughness:0.92,metalness:0});
+
+/* ---- zemin + kontak gölge ---- */
+const floor=new THREE.Mesh(new THREE.CylinderGeometry(2.7,2.7,0.07,72),new THREE.MeshStandardMaterial({color:0x101f23,roughness:0.25,metalness:0.7,envMap:ENV,envMapIntensity:0.6}));
+floor.position.y=-0.035;floor.receiveShadow=true;scene.add(floor);
+const ringG=new THREE.Mesh(new THREE.TorusGeometry(2.7,0.015,12,90),new THREE.MeshBasicMaterial({color:0x1C8585}));
+ringG.rotation.x=Math.PI/2;ringG.position.y=0.005;scene.add(ringG);
+const shCnv=document.createElement('canvas');shCnv.width=shCnv.height=256;
+const sc=shCnv.getContext('2d');const g=sc.createRadialGradient(128,128,20,128,128,128);
+g.addColorStop(0,'rgba(0,0,0,0.55)');g.addColorStop(1,'rgba(0,0,0,0)');
+sc.fillStyle=g;sc.fillRect(0,0,256,256);
+const contact=new THREE.Mesh(new THREE.PlaneGeometry(3.4,3),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(shCnv),transparent:true,depthWrite:false}));
+contact.rotation.x=-Math.PI/2;contact.position.y=0.012;scene.add(contact);
+
+const grp=new THREE.Group();scene.add(grp);
+function rbox(w,h,d,r,mat){const s=new THREE.Shape();const x=-w/2,y=-h/2;
+s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.quadraticCurveTo(x+w,y,x+w,y+r);s.lineTo(x+w,y+h-r);s.quadraticCurveTo(x+w,y+h,x+w-r,y+h);s.lineTo(x+r,y+h);s.quadraticCurveTo(x,y+h,x,y+h-r);s.lineTo(x,y+r);s.quadraticCurveTo(x,y,x+r,y);
+const geo=new THREE.ExtrudeGeometry(s,{depth:d,bevelEnabled:true,bevelThickness:0.045,bevelSize:0.045,bevelSegments:5});geo.center();
+return new THREE.Mesh(geo,mat);}
+
+/* ---- alt plinth + gövde ---- */
+const plinth=rbox(1.98,1.58,0.14,0.24,dgray);plinth.rotation.x=-Math.PI/2;plinth.position.y=0.07;grp.add(plinth);
+const base=rbox(2.05,1.62,0.95,0.3,pearl);base.rotation.x=-Math.PI/2;base.position.y=0.62;base.castShadow=true;grp.add(base);
+
+/* ---- ön eğimli panel + ekran ---- */
+const bezel=rbox(1.2,0.66,0.05,0.1,dgray);bezel.position.set(0,0.66,0.83);bezel.rotation.x=-0.16;grp.add(bezel);
+const dc=document.createElement('canvas');dc.width=512;dc.height=288;const c=dc.getContext('2d');
+c.fillStyle='#0a1516';c.fillRect(0,0,512,288);
+c.fillStyle='#0e2f31';c.fillRect(14,14,484,54);
+c.fillStyle='#5ecdc9';c.font='600 24px sans-serif';c.fillText('Programat P310/G2',26,49);
+c.fillStyle='#9adbd8';c.font='16px sans-serif';c.fillText('P12 · IPS e.max CAD Kristalizasyon',26,105);
+c.fillStyle='#1DA27E';c.font='bold 72px monospace';c.fillText('403°C',24,190);
+c.fillStyle='#7fb9b6';c.font='15px sans-serif';c.fillText('Bekletme 6:00 · Vakum açık',26,224);
+c.strokeStyle='#1C8585';c.lineWidth=2;c.strokeRect(360,90,124,124);
+c.fillStyle='rgba(29,162,126,.85)';c.fillRect(366,160,112,48);
+c.fillStyle='#fff';c.font='600 18px sans-serif';c.fillText('START',392,190);
+c.fillStyle='#123';c.fillRect(0,250,512,38);
+for(let i=0;i<6;i++){c.fillStyle='#1c3a3c';c.fillRect(20+i*82,256,64,24);}
+const scrTex=new THREE.CanvasTexture(dc);scrTex.encoding=THREE.sRGBEncoding;
+const scr=new THREE.Mesh(new THREE.PlaneGeometry(1.02,0.55),new THREE.MeshBasicMaterial({map:scrTex}));
+scr.position.set(0,0.665,0.868);scr.rotation.x=-0.16;grp.add(scr);
+
+/* ---- üst tabla + ateşleme platformu ---- */
+const deck=new THREE.Mesh(new THREE.CylinderGeometry(0.66,0.7,0.09,56),pearl2);deck.position.set(0,1.15,-0.08);grp.add(deck);
+const trim=new THREE.Mesh(new THREE.TorusGeometry(0.665,0.018,14,64),chrome);trim.rotation.x=Math.PI/2;trim.position.set(0,1.19,-0.08);grp.add(trim);
+const plate=new THREE.Mesh(new THREE.CylinderGeometry(0.3,0.32,0.06,40),fire);plate.position.set(0,1.23,-0.08);grp.add(plate);
+
+/* ---- kubbe (menteşeli) ---- */
+const head=new THREE.Group();head.position.set(0,1.18,-0.74);grp.add(head);
+const pts=[];const N=26;
+for(let i=0;i<=N;i++){const t=i/N*Math.PI/2;
+pts.push(new THREE.Vector2(Math.cos(t)*0.7*(1+0.05*Math.sin(t*1.2)),Math.sin(t)*0.86));}
+const dome=new THREE.Mesh(new THREE.LatheGeometry(pts,64),pearl);
+dome.position.set(0,0.02,0.66);dome.castShadow=true;head.add(dome);
+const seam=new THREE.Mesh(new THREE.TorusGeometry(0.695,0.028,16,64),dgray);
+seam.rotation.x=Math.PI/2;seam.position.set(0,0.035,0.66);head.add(seam);
+const vent=new THREE.Mesh(new THREE.CylinderGeometry(0.085,0.1,0.1,24),chrome);vent.position.set(0,0.9,0.5);head.add(vent);
+/* kubbe yan yazısı */
+const lc=document.createElement('canvas');lc.width=256;lc.height=64;const l=lc.getContext('2d');
+l.clearRect(0,0,256,64);l.fillStyle='#8a9296';l.font='600 26px sans-serif';l.fillText('Programat',10,28);l.font='600 22px sans-serif';l.fillText('P310',10,56);
+const lTex=new THREE.CanvasTexture(lc);
+[-1,1].forEach(s=>{const lp=new THREE.Mesh(new THREE.PlaneGeometry(0.5,0.125),new THREE.MeshBasicMaterial({map:lTex,transparent:true}));
+lp.position.set(s*0.655,0.4,0.66);lp.rotation.y=s*Math.PI/2;head.add(lp);});
+/* iç muffle + ısı */
+const muffle=new THREE.Mesh(new THREE.SphereGeometry(0.52,32,16,0,Math.PI*2,0,Math.PI/2),new THREE.MeshBasicMaterial({color:0x2a0e08}));
+muffle.position.set(0,0.02,0.66);head.add(muffle);
+const glow=new THREE.PointLight(0xff6622,0,3.5);glow.position.set(0,1.4,-0.08);grp.add(glow);
+
+/* ---- menteşe + arka havalandırma ---- */
+const hingeCol=rbox(0.44,0.34,0.34,0.08,dgray);hingeCol.rotation.x=-Math.PI/2;hingeCol.position.set(0,1.22,-0.82);grp.add(hingeCol);
+const hingePin=new THREE.Mesh(new THREE.CylinderGeometry(0.045,0.045,0.5,20),chrome);hingePin.rotation.z=Math.PI/2;hingePin.position.set(0,1.18,-0.74);grp.add(hingePin);
+for(let i=0;i<5;i++){const v=new THREE.Mesh(new THREE.BoxGeometry(0.5,0.028,0.02),dgray);v.position.set(0,0.42+i*0.09,-0.86);grp.add(v);}
+/* ön logo */
+const ic=document.createElement('canvas');ic.width=256;ic.height=48;const i2=ic.getContext('2d');
+i2.clearRect(0,0,256,48);i2.fillStyle='#6c7478';i2.font='600 20px sans-serif';i2.fillText('ivoclar vivadent',10,30);
+const ip=new THREE.Mesh(new THREE.PlaneGeometry(0.44,0.082),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(ic),transparent:true}));
+ip.position.set(-0.62,1.02,0.842);ip.rotation.x=-0.12;grp.add(ip);
+/* ayaklar */
+[[-0.8,0.62],[0.8,0.62],[-0.8,-0.62],[0.8,-0.62]].forEach(p=>{const f=new THREE.Mesh(new THREE.CylinderGeometry(0.06,0.075,0.06,20),dgray);f.position.set(p[0],0.03,p[1]);grp.add(f);});
+
+/* ---- etkileşim ---- */
+let auto=true,rx=0.02,ry=-0.5,down=false,px=0,py=0;
+box.addEventListener('pointerdown',e=>{down=true;auto=false;px=e.clientX;py=e.clientY;box.style.cursor='grabbing'});
+window.addEventListener('pointerup',()=>{down=false;box.style.cursor='grab'});
+window.addEventListener('pointermove',e=>{if(!down)return;ry+=(e.clientX-px)*0.008;rx=Math.max(-0.15,Math.min(0.45,rx+(e.clientY-py)*0.004));px=e.clientX;py=e.clientY;});
+let open=false,t=0;const btn=document.getElementById('lidBtn');
+btn.onclick=()=>{open=!open;btn.textContent=open?'Fırını Kapat':'Fırını Aç';};
+function loop(){requestAnimationFrame(loop);
+if(auto)ry+=0.0035;
+grp.rotation.y=ry;grp.rotation.x=rx*0.35;
+t+=(open?1:-1)*0.025;t=Math.max(0,Math.min(1,t));
+const e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+head.rotation.x=-e*1.12;glow.intensity=e*2.6;
+muffle.material.color.setHSL(0.04,1,0.05+e*0.42);
+ren.render(scene,cam);}
+loop();
+window.addEventListener('resize',()=>{cam.aspect=W()/H();cam.updateProjectionMatrix();ren.setSize(W(),H())});
+})();
+</script>
+</body>
+</html>

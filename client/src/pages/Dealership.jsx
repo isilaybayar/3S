@@ -134,7 +134,7 @@ export default function Dealership() {
                   value={form.company}
                   onChange={set('company')}
                   placeholder="Firmanızın ticari unvanı"
-                  maxLength={150}
+                  maxLength={100}
                 />
               </Field>
               <Field label="Ad Soyad" name="d-name" error={errors.name} required>
@@ -197,7 +197,7 @@ export default function Dealership() {
                 value={form.message}
                 onChange={set('message')}
                 placeholder="Firmanız, faaliyet alanınız ve bayilik talebiniz hakkında kısa bilgi..."
-                maxLength={3000}
+                maxLength={2000}
               />
             </Field>
 

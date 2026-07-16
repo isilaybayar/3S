@@ -1912,3 +1912,288 @@ h1, h2, h3 {
     padding: 22px 18px;
   }
 }
+
+/* ============================================================
+   Video Hero — sinematik ürün videoları
+   ============================================================ */
+
+.vhero {
+  position: relative;
+  min-height: 82vh;
+  display: flex;
+  align-items: stretch;
+  overflow: hidden;
+  background: var(--navy-800);
+}
+
+.vhero-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+
+.vhero-video.is-active {
+  opacity: 1;
+}
+
+.vhero-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(12, 27, 31, 0.88) 0%, rgba(12, 27, 31, 0.55) 34%, rgba(12, 27, 31, 0.05) 62%),
+    linear-gradient(0deg, rgba(12, 27, 31, 0.65) 0%, rgba(12, 27, 31, 0) 30%);
+  pointer-events: none;
+}
+
+.vhero-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-top: 90px;
+  padding-bottom: 42px;
+  width: 100%;
+}
+
+.vhero-copy {
+  max-width: 560px;
+  color: var(--white);
+  margin-bottom: 34px;
+}
+
+.vhero-copy > * {
+  opacity: 0;
+  animation: fadeUp 0.7s ease forwards;
+}
+
+.vhero-brand {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: #5ec9c9;
+  margin: 0 0 10px;
+  animation-delay: 0.05s;
+}
+
+.vhero-copy h1 {
+  font-size: clamp(2rem, 4.6vw, 3.4rem);
+  line-height: 1.08;
+  margin: 0 0 10px;
+  animation-delay: 0.15s;
+}
+
+.vhero-tag {
+  display: inline-block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--white);
+  background: rgba(28, 133, 133, 0.35);
+  border: 1px solid rgba(28, 133, 133, 0.7);
+  border-radius: 999px;
+  padding: 4px 14px;
+  margin: 0 0 14px;
+  animation-delay: 0.25s;
+}
+
+.vhero-text {
+  font-size: 1.02rem;
+  color: rgba(255, 255, 255, 0.85);
+  margin: 0 0 22px;
+  animation-delay: 0.35s;
+}
+
+.vhero-copy .hero-actions {
+  animation-delay: 0.45s;
+}
+
+.vhero-controls {
+  display: flex;
+  gap: 10px;
+}
+
+.vhero-pill {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(12, 27, 31, 0.45);
+  color: rgba(255, 255, 255, 0.75);
+  border-radius: 999px;
+  padding: 9px 18px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  transition: color 0.25s ease, border-color 0.25s ease;
+}
+
+.vhero-pill:hover,
+.vhero-pill:focus-visible {
+  color: var(--white);
+  border-color: rgba(255, 255, 255, 0.6);
+}
+
+.vhero-pill.is-active {
+  color: var(--white);
+  border-color: var(--blue-600);
+}
+
+.vhero-pill-label {
+  position: relative;
+  z-index: 1;
+}
+
+.vhero-pill-progress {
+  position: absolute;
+  inset: 0;
+  background: rgba(28, 133, 133, 0.45);
+  transform-origin: left;
+  transform: scaleX(0);
+  animation: vheroProgress 10s linear forwards;
+}
+
+@keyframes vheroProgress {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (max-width: 860px) {
+  .vhero {
+    min-height: 72vh;
+  }
+
+  .vhero-inner {
+    padding-top: 60px;
+  }
+
+  .vhero-copy {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 560px) {
+  .vhero {
+    min-height: 78vh;
+  }
+
+  .vhero-overlay {
+    background:
+      linear-gradient(0deg, rgba(12, 27, 31, 0.92) 0%, rgba(12, 27, 31, 0.45) 45%, rgba(12, 27, 31, 0.15) 100%);
+  }
+
+  .vhero-pill {
+    padding: 8px 13px;
+    font-size: 0.76rem;
+  }
+}
+
+/* ============================================================
+   Marka marquee — kendiliğinden kayan iki logo şeridi
+   ============================================================ */
+
+.brand-marquee-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.brand-marquee {
+  overflow: hidden;
+  /* kenarlarda yumuşak kaybolma */
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 8%, #000 92%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 8%, #000 92%, transparent 100%);
+}
+
+.brand-marquee-track {
+  display: flex;
+  gap: 22px;
+  width: max-content;
+  animation: brandScroll 32s linear infinite;
+}
+
+.brand-marquee-track.is-reverse {
+  animation-direction: reverse;
+}
+
+.brand-marquee:hover .brand-marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes brandScroll {
+  to {
+    /* içerik iki kez basıldığı için %50 = kusursuz döngü (gap payı dahil) */
+    transform: translateX(calc(-50% - 11px));
+  }
+}
+
+.brand-marquee-item {
+  flex: 0 0 190px;
+  background: var(--white);
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius);
+  padding: 16px 18px 12px;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+
+.brand-marquee-logo {
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.brand-marquee-name {
+  display: block;
+  margin-top: 8px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--gray-600);
+}
+
+@media (max-width: 560px) {
+  .brand-marquee-item {
+    flex-basis: 150px;
+  }
+
+  .brand-marquee-track {
+    animation-duration: 26s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-marquee-track {
+    animation: none;
+    width: auto;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .brand-marquee-item[aria-hidden='true'] {
+    display: none;
+  }
+
+  .brand-marquee {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vhero-video {
+    transition: none;
+  }
+
+  .vhero-copy > * {
+    animation: none;
+    opacity: 1;
+  }
+
+  .vhero-pill-progress {
+    animation: none;
+    transform: scaleX(1);
+  }
+}

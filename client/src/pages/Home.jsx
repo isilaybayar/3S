@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 import { useApi } from '../lib/api.js';
 import SmartImage from '../components/SmartImage.jsx';
 import { Loading, ErrorBox } from '../components/LoadingError.jsx';
-import HeroShowcase from '../components/hero/HeroShowcase.jsx';
+import VideoHero from '../components/hero/VideoHero.jsx';
 
 const QUICK_LINKS = [
   {
@@ -236,7 +236,7 @@ function formatDate(value) {
 export default function Home() {
   return (
     <>
-      <HeroShowcase />
+      <VideoHero />
 
       <section className="section quicklinks-section">
         <div className="container">

@@ -146,7 +146,7 @@ export default function ContactForm({
           value={form.message}
           onChange={set('message')}
           placeholder={messagePlaceholder}
-          maxLength={3000}
+          maxLength={2000}
         />
       </Field>
 

@@ -1,162 +1,32 @@
 [
   {
     "id": 1,
-    "name": "Programat P310/G2 200-240V/50-60Hz",
+    "name": "Programat P310/G2",
     "slug": "programat-p310-g2",
     "category": "firinlar",
     "brand": "Ivoclar Vivadent",
-    "image": "https://3smedikal.com/wp-content/uploads/2025/07/Ivoclar-PROGRAMAT-P310-G2.png",
+    "image": "/images/products/programat-p310-g2.png",
     "inStock": true,
-    "description": "Kompakt ve güvenilir seramik fırını. Kanıtlanmış Programat pişirme teknolojisi, QTK2 muffle ısıtma sistemi ve kullanıcı dostu arayüzü ile laboratuvarlar için ideal giriş modeli."
+    "description": "Kompakt seramik fırını. Press ve katmanlama seramiklerinde hassas, tekrarlanabilir sonuçlar sunar."
   },
   {
     "id": 2,
-    "name": "Programat P510/G2 200-240V/50-60Hz",
+    "name": "Programat P510/G2",
     "slug": "programat-p510-g2",
     "category": "firinlar",
     "brand": "Ivoclar Vivadent",
-    "image": "https://3smedikal.com/wp-content/uploads/2025/07/p510-01-700x700.jpg",
+    "image": "/images/products/programat-p510-g2.png",
     "inStock": true,
-    "description": "Geniş renkli dokunmatik ekran, IRT kızılötesi teknolojisi ve otomatik program seçimi ile üst düzey pişirme sonuçları sunan orta segment seramik fırını."
+    "description": "Yüksek performanslı seramik fırını; sezgisel kullanım ve güvenilir ateşleme sonuçları."
   },
   {
     "id": 3,
-    "name": "Programat P710/G2 200-240V/50-60Hz",
+    "name": "Programat P710/G2",
     "slug": "programat-p710-g2",
     "category": "firinlar",
     "brand": "Ivoclar Vivadent",
-    "image": "https://3smedikal.com/wp-content/uploads/2025/07/Programat_P710_G2_1.jpg",
+    "image": "/images/products/programat-p710-g2.png",
     "inStock": true,
-    "description": "Programat serisinin amiral gemisi. Kızılötesi görüntüleme (IRT), dijital renk asistanı (DSA) ve maksimum pişirme hassasiyeti ile en zorlu estetik çalışmalar için."
-  },
-  {
-    "id": 4,
-    "name": "Zubler VARIO S400 Sinterleme Fırını",
-    "slug": "zubler-vario-s400",
-    "category": "firinlar",
-    "brand": "Zubler USA",
-    "image": "/images/products/zubler-vario-s400.jpg",
-    "inStock": true,
-    "description": "Zirkonya restorasyonlar için yüksek kapasiteli hızlı sinterleme fırını. Homojen ısı dağılımı ve programlanabilir pişirme döngüleri."
-  },
-  {
-    "id": 5,
-    "name": "Renfert SILENT TS2 Toz Emme Ünitesi",
-    "slug": "renfert-silent-ts2",
-    "category": "lab-cihazlari",
-    "brand": "Renfert GmbH",
-    "image": "/images/products/renfert-silent-ts2.jpg",
-    "inStock": true,
-    "description": "İki çalışma istasyonu için sessiz ve güçlü toz emme ünitesi. Otomatik başlatma ve uzun ömürlü ince toz filtresi ile laboratuvarda temiz hava."
-  },
-  {
-    "id": 6,
-    "name": "Renfert Basic Quattro IS Kumlama Cihazı",
-    "slug": "renfert-basic-quattro-is",
-    "category": "lab-cihazlari",
-    "brand": "Renfert GmbH",
-    "image": "/images/products/renfert-basic-quattro-is.jpg",
-    "inStock": true,
-    "description": "Dört tanklı hassas kumlama cihazı. Farklı kum tipleri arasında hızlı geçiş ve ergonomik çalışma alanı."
-  },
-  {
-    "id": 7,
-    "name": "Acurata Tungsten Karbid Frez Seti",
-    "slug": "acurata-tungsten-karbid-frez-seti",
-    "category": "lab-frezleri",
-    "brand": "Acurata",
-    "image": "/images/products/acurata-frez-seti.jpg",
-    "inStock": true,
-    "description": "Alman yapımı yüksek hassasiyetli tungsten karbid frezler. Akrilik, alçı ve metal çalışmaları için uzun ömürlü kesim performansı."
-  },
-  {
-    "id": 8,
-    "name": "Acurata Elmas Separe Diskler",
-    "slug": "acurata-elmas-separe-diskler",
-    "category": "lab-frezleri",
-    "brand": "Acurata",
-    "image": "/images/products/acurata-elmas-disk.jpg",
-    "inStock": true,
-    "description": "Seramik ve zirkonya tesviyesi için elmas kaplı separe diskler. Minimum titreşim, maksimum kontrol."
-  },
-  {
-    "id": 9,
-    "name": "S&S Scheftner Starbond CoS Kron-Köprü Alaşımı",
-    "slug": "scheftner-starbond-cos",
-    "category": "lab-sarf-malzemeleri",
-    "brand": "S&S Scheftner GmbH",
-    "image": "/images/products/scheftner-starbond.jpg",
-    "inStock": true,
-    "description": "Kobalt-krom bazlı, nikel ve berilyum içermeyen kron-köprü alaşımı. Mükemmel döküm ve porselen bağlantı özellikleri."
-  },
-  {
-    "id": 10,
-    "name": "Klasse 4 Rock Sert Alçı Tip 4",
-    "slug": "klasse-4-rock-sert-alci",
-    "category": "lab-sarf-malzemeleri",
-    "brand": "Klasse 4 Dental",
-    "image": "/images/products/klasse4-rock.jpg",
-    "inStock": true,
-    "description": "Yüksek kenar stabilitesi ve düşük ekspansiyon değerine sahip tip 4 sert model alçısı. Hassas protez çalışmaları için."
-  },
-  {
-    "id": 11,
-    "name": "Besmile Multilayer Zirkonya Blok",
-    "slug": "besmile-multilayer-zirkonya-blok",
-    "category": "cad-cam-kaziyicilar",
-    "brand": "Besmile Medical Technology",
-    "image": "/images/products/besmile-zirkonya.jpg",
-    "inStock": true,
-    "description": "Doğal renk geçişli çok katmanlı zirkonya disk. Yüksek translusens ve dayanım değerleri ile monolitik restorasyonlar için ideal."
-  },
-  {
-    "id": 12,
-    "name": "HBD SLM-100 Dental Metal 3D Yazıcı",
-    "slug": "hbd-slm-100-metal-3d-yazici",
-    "category": "cad-cam-kaziyicilar",
-    "brand": "HBD Hanbang 3D Tech Co.",
-    "image": "/images/products/hbd-slm-100.jpg",
-    "inStock": false,
-    "description": "Kron-köprü ve iskelet protez üretimi için seçici lazer ergitme (SLM) teknolojili dental metal 3D yazıcı."
-  },
-  {
-    "id": 13,
-    "name": "KaVo ESTETICA E70 Vision Tedavi Ünitesi",
-    "slug": "kavo-estetica-e70-vision",
-    "category": "klinik-cihazlar",
-    "brand": "Kavo Dental Excellence",
-    "image": "/images/products/kavo-estetica-e70.jpg",
-    "inStock": false,
-    "description": "Ergonomik askılı hasta konumlandırma sistemi ve entegre hijyen fonksiyonları ile premium diş tedavi ünitesi."
-  },
-  {
-    "id": 14,
-    "name": "Ivoclar Bluephase G4 LED Işık Cihazı",
-    "slug": "ivoclar-bluephase-g4",
-    "category": "klinik-cihazlar",
-    "brand": "Ivoclar Vivadent",
-    "image": "/images/products/ivoclar-bluephase-g4.jpg",
-    "inStock": true,
-    "description": "Polivision teknolojisi ile yanlış ışınlamayı otomatik algılayan akıllı LED polimerizasyon cihazı."
-  },
-  {
-    "id": 15,
-    "name": "Ivoclar IPS e.max CAD Blok",
-    "slug": "ivoclar-ips-emax-cad-blok",
-    "category": "klinik-sarf-malzemeleri",
-    "brand": "Ivoclar Vivadent",
-    "image": "/images/products/ivoclar-emax-cad.jpg",
-    "inStock": true,
-    "description": "Lityum disilikat cam seramik CAD/CAM bloğu. Üstün estetik ve 530 MPa dayanım ile kron, laminate ve inley-onley restorasyonlar için."
-  },
-  {
-    "id": 16,
-    "name": "Dreve Dentamid FotoDent Model 3D Reçinesi",
-    "slug": "dreve-fotodent-model-recinesi",
-    "category": "klinik-sarf-malzemeleri",
-    "brand": "Dreve ProDiMed GmbH",
-    "image": "/images/products/dreve-fotodent.jpg",
-    "inStock": true,
-    "description": "3D yazıcılar için yüksek boyutsal hassasiyete sahip, düşük çekmeli dental model reçinesi."
+    "description": "Üst segment seramik fırını; gelişmiş ateşleme teknolojisi ve premium sonuçlar."
   }
 ]
