@@ -63,7 +63,7 @@ function FeaturedProducts() {
 
 function BrandStrip() {
   const { data: brands, loading, error } = useApi('/api/brands');
-  if (loading || error || !Array.isArray(brands)) return null;
+  if (loading || error || !Array.isArray(brands) || brands.length === 0) return null;
 
   return (
     <section className="section section-muted">
@@ -72,12 +72,25 @@ function BrandStrip() {
           <h2>Distribütörü Olduğumuz Markalar</h2>
           <p>Dental sektörün global liderleriyle çalışıyoruz.</p>
         </div>
-        <div className="brand-strip">
-          {brands.slice(0, 12).map((b) => (
-            <div className="brand-strip-item" key={b.id} title={b.name}>
-              <SmartImage src={b.logo} alt={b.name} ratio="3 / 2" />
-            </div>
-          ))}
+        {/* Markalar sayfasıyla aynı görünüm: tek sıra, soldan sağa sürekli
+            kayar, fare üzerine gelince durmaz (no-pause). */}
+        <div className="brand-marquee no-pause">
+          <div className="brand-marquee-track is-reverse">
+            {[false, true].map((dup) =>
+              brands.map((b) => (
+                <div
+                  className="brand-marquee-item"
+                  key={`${b.id}-${dup ? 'dup' : 'org'}`}
+                  aria-hidden={dup}
+                >
+                  <div className="brand-marquee-logo">
+                    <SmartImage src={b.logo} alt={dup ? '' : `${b.name} logosu`} ratio="3 / 2" />
+                  </div>
+                  <span className="brand-marquee-name">{b.name}</span>
+                </div>
+              ))
+            )}
+          </div>
         </div>
         <div className="section-cta">
           <Link to="/markalarimiz" className="btn btn-ghost">

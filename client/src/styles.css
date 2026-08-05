@@ -2124,6 +2124,11 @@ h1, h2, h3 {
   animation-play-state: paused;
 }
 
+/* Ana sayfa: fare üzerine gelince durmasın, kaymaya devam etsin */
+.brand-marquee.no-pause:hover .brand-marquee-track {
+  animation-play-state: running;
+}
+
 @keyframes brandScroll {
   to {
     /* içerik iki kez basıldığı için %50 = kusursuz döngü (gap payı dahil) */
