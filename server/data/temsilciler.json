@@ -1,0 +1,438 @@
+[
+  {
+    "plakaKodu": 1,
+    "il": "Adana",
+    "sube": "",
+    "adres": "",
+    "temsilciler": [
+      {
+        "ad": "Hamza Arısoy",
+        "telefon": "0531 261 68 28",
+        "eposta": ""
+      }
+    ]
+  },
+  {
+    "plakaKodu": 2,
+    "il": "Adıyaman",
+    "sube": "",
+    "adres": "",
+    "temsilciler": [
+      {
+        "ad": "Tolga Sarkuk",
+        "telefon": "0549 410 19 75",
+        "eposta": ""
+      }
+    ]
+  },
+  {
+    "plakaKodu": 6,
+    "il": "Ankara",
+    "sube": "",
+    "adres": "",
+    "temsilciler": [
+      {
+        "ad": "Çağdaş Avcı",
+        "telefon": "0555 995 81 55",
+        "eposta": ""
+      }
+    ]
+  },
+  {
+    "plakaKodu": 7,
+    "il": "Antalya",
+    "sube": "",
+    "adres": "",
+    "temsilciler": [
+      {
+        "ad": "Tolga Sarkuk",
+        "telefon": "0549 410 19 75",
+        "eposta": ""
+      }
+    ]
+  },
+  {
+    "plakaKodu": 9,
+    "il": "Aydın",
+    "sube": "",
+    "adres": "",
+    "temsilciler": [
+      {
+        "ad": "Hamza Arısoy",
+        "telefon": "0531 261 68 28",
+        "eposta": ""
+      }
+    ]
+  },
+  {
+    "plakaKodu": 10,
+    "il": "Balıkesir",
+    "sube": "",
+    "adres": "",
+    "temsilciler": [
+      {
+        "ad": "Erhan Kilim",
+        "telefon": "0539 575 66 74",
+        "eposta": ""
+      }
+    ]
+  },
+  {
+    "plakaKodu": 12,
+    "il": "Bingöl",
+    "sube": "",
+    "adres": "",
+    "temsilciler": [
+      {
+        "ad": "Tolga Sarkuk",
+        "telefon": "0549 410 19 75",
+        "eposta": ""
+      }
+    ]
+  },
+  {
+    "plakaKodu": 14,
+    "il": "Bolu",
+    "sube": "",
+    "adres": "",
+    "temsilciler": [
+      {
+        "ad": "Erhan Kilim",
+        "telefon": "0539 575 66 74",
+        "eposta": ""
+      }
+    ]
+  },
+  {
+    "plakaKodu": 16,
+    "il": "Bursa",
+    "sube": "",
+    "adres": "",
+    "temsilciler": [
+      {
+        "ad": "Erhan Kilim",
+        "telefon": "0539 575 66 74",
+        "eposta": ""
+      }
+    ]
+  },
+  {
+    "plakaKodu": 20,
+    "il": "Denizli",
+    "sube": "",
+    "adres": "",
+    "temsilciler": [
+      {
+        "ad": "Çağdaş Avcı",
+        "telefon": "0555 995 81 55",
+        "eposta": ""
+      }
+    ]
+  },
+  {
+    "plakaKodu": 22,
+    "il": "Edirne",
+    "sube": "",
+    "adres": "",
+    "temsilciler": [
+      {
+        "ad": "Hakan Göçer",
+        "telefon": "0545 857 68 69",
+        "eposta": ""
+      }
+    ]
+  },
+  {
+    "plakaKodu": 26,
+    "il": "Eskişehir",
+    "sube": "",
+    "adres": "",
+    "temsilciler": [
+      {
+        "ad": "Erhan Kilim",
+        "telefon": "0539 575 66 74",
+        "eposta": ""
+      }
+    ]
+  },
+  {
+    "plakaKodu": 27,
+    "il": "Gaziantep",
+    "sube": "",
+    "adres": "",
+    "temsilciler": [
+      {
+        "ad": "Tolga Sarkuk",
+        "telefon": "0549 410 19 75",
+        "eposta": ""
+      }
+    ]
+  },
+  {
+    "plakaKodu": 31,
+    "il": "Hatay",
+    "sube": "",
+    "adres": "",
+    "temsilciler": [
+      {
+        "ad": "Hamza Arısoy",
+        "telefon": "0531 261 68 28",
+        "eposta": ""
+      }
+    ]
+  },
+  {
+    "plakaKodu": 33,
+    "il": "Mersin",
+    "sube": "",
+    "adres": "",
+    "temsilciler": [
+      {
+        "ad": "Hamza Arısoy",
+        "telefon": "0531 261 68 28",
+        "eposta": ""
+      }
+    ]
+  },
+  {
+    "plakaKodu": 34,
+    "il": "İstanbul",
+    "sube": "İstanbul Şube",
+    "adres": "Merkez Mah. Bağlar Cad. No:14 Kağıthane Ofispark D Blok BB No:4 K:1 Kağıthane / İstanbul",
+    "temsilciler": [
+      {
+        "ad": "İstanbul Avrupa Ofis",
+        "telefon": "0212 296 98 68",
+        "eposta": "info@3smedikal.com"
+      },
+      {
+        "ad": "Hakan Göçer",
+        "telefon": "0545 857 68 69",
+        "eposta": ""
+      },
+      {
+        "ad": "Ahmet Küpeli",
+        "telefon": "0545 518 13 08",
+        "eposta": ""
+      }
+    ]
+  },
+  {
+    "plakaKodu": 35,
+    "il": "İzmir",
+    "sube": "İzmir Merkez",
+    "adres": "Tuna Mah. 5500/2 Sokak No:2-6A Bornova / İzmir",
+    "temsilciler": [
+      {
+        "ad": "Merkez Ofis",
+        "telefon": "0232 368 54 10",
+        "eposta": "info@3smedikal.com"
+      },
+      {
+        "ad": "Çağdaş Avcı",
+        "telefon": "0555 995 81 55",
+        "eposta": ""
+      },
+      {
+        "ad": "Tolga Sarkuk",
+        "telefon": "0549 410 19 75",
+        "eposta": ""
+      }
+    ]
+  },
+  {
+    "plakaKodu": 38,
+    "il": "Kayseri",
+    "sube": "",
+    "adres": "",
+    "temsilciler": [
+      {
+        "ad": "Tolga Sarkuk",
+        "telefon": "0549 410 19 75",
+        "eposta": ""
+      }
+    ]
+  },
+  {
+    "plakaKodu": 39,
+    "il": "Kırklareli",
+    "sube": "",
+    "adres": "",
+    "temsilciler": [
+      {
+        "ad": "Hakan Göçer",
+        "telefon": "0545 857 68 69",
+        "eposta": ""
+      }
+    ]
+  },
+  {
+    "plakaKodu": 41,
+    "il": "Kocaeli",
+    "sube": "",
+    "adres": "",
+    "temsilciler": [
+      {
+        "ad": "Ahmet Küpeli",
+        "telefon": "0545 518 13 08",
+        "eposta": ""
+      }
+    ]
+  },
+  {
+    "plakaKodu": 42,
+    "il": "Konya",
+    "sube": "",
+    "adres": "",
+    "temsilciler": [
+      {
+        "ad": "Tolga Sarkuk",
+        "telefon": "0549 410 19 75",
+        "eposta": ""
+      }
+    ]
+  },
+  {
+    "plakaKodu": 44,
+    "il": "Malatya",
+    "sube": "",
+    "adres": "",
+    "temsilciler": [
+      {
+        "ad": "Tolga Sarkuk",
+        "telefon": "0549 410 19 75",
+        "eposta": ""
+      }
+    ]
+  },
+  {
+    "plakaKodu": 46,
+    "il": "Kahramanmaraş",
+    "sube": "",
+    "adres": "",
+    "temsilciler": [
+      {
+        "ad": "Tolga Sarkuk",
+        "telefon": "0549 410 19 75",
+        "eposta": ""
+      }
+    ]
+  },
+  {
+    "plakaKodu": 48,
+    "il": "Muğla",
+    "sube": "",
+    "adres": "",
+    "temsilciler": [
+      {
+        "ad": "Hamza Arısoy",
+        "telefon": "0531 261 68 28",
+        "eposta": ""
+      }
+    ]
+  },
+  {
+    "plakaKodu": 54,
+    "il": "Sakarya",
+    "sube": "",
+    "adres": "",
+    "temsilciler": [
+      {
+        "ad": "Ahmet Küpeli",
+        "telefon": "0545 518 13 08",
+        "eposta": ""
+      }
+    ]
+  },
+  {
+    "plakaKodu": 55,
+    "il": "Samsun",
+    "sube": "",
+    "adres": "",
+    "temsilciler": [
+      {
+        "ad": "Çağdaş Avcı",
+        "telefon": "0555 995 81 55",
+        "eposta": ""
+      }
+    ]
+  },
+  {
+    "plakaKodu": 59,
+    "il": "Tekirdağ",
+    "sube": "",
+    "adres": "",
+    "temsilciler": [
+      {
+        "ad": "Hakan Göçer",
+        "telefon": "0545 857 68 69",
+        "eposta": ""
+      }
+    ]
+  },
+  {
+    "plakaKodu": 61,
+    "il": "Trabzon",
+    "sube": "",
+    "adres": "",
+    "temsilciler": [
+      {
+        "ad": "Çağdaş Avcı",
+        "telefon": "0555 995 81 55",
+        "eposta": ""
+      }
+    ]
+  },
+  {
+    "plakaKodu": 63,
+    "il": "Şanlıurfa",
+    "sube": "",
+    "adres": "",
+    "temsilciler": [
+      {
+        "ad": "Tolga Sarkuk",
+        "telefon": "0549 410 19 75",
+        "eposta": ""
+      }
+    ]
+  },
+  {
+    "plakaKodu": 64,
+    "il": "Uşak",
+    "sube": "",
+    "adres": "",
+    "temsilciler": [
+      {
+        "ad": "Tolga Sarkuk",
+        "telefon": "0549 410 19 75",
+        "eposta": ""
+      }
+    ]
+  },
+  {
+    "plakaKodu": 77,
+    "il": "Yalova",
+    "sube": "",
+    "adres": "",
+    "temsilciler": [
+      {
+        "ad": "Hakan Göçer",
+        "telefon": "0545 857 68 69",
+        "eposta": ""
+      }
+    ]
+  },
+  {
+    "plakaKodu": 81,
+    "il": "Düzce",
+    "sube": "",
+    "adres": "",
+    "temsilciler": [
+      {
+        "ad": "Ahmet Küpeli",
+        "telefon": "0545 518 13 08",
+        "eposta": ""
+      }
+    ]
+  }
+]

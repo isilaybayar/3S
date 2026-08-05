@@ -58,6 +58,14 @@ router.get(
   })
 );
 
+// GET /api/temsilciler — bölge temsilcileri ve şube iletişim bilgileri
+router.get(
+  '/temsilciler',
+  asyncHandler(async (req, res) => {
+    res.json(await loadData('temsilciler'));
+  })
+);
+
 // Ortak form işleme: honeypot doluysa 200 dön ama kaydetme
 function createFormHandler(type, fields) {
   return asyncHandler(async (req, res) => {
